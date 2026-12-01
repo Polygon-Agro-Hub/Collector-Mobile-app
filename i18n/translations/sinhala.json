@@ -1857,8 +1857,8 @@
   },
   "CameraAccess": {
     "Allow": "ඉඩ දෙන්න",
-    "AgreeAndContinue": "එකඟ වී ඉදිරියට යන්න",
-    "NotNow": "දැන් නොවේ",
+    "Continue": "ඉදිරියට යන්න",
+    "Cancel": "අවලංගු කරන්න",
     "OpenSettings": "සැකසුම් විවෘත කරන්න",
     "Requesting...": "ඉල්ලමින්...",
     "CameraAccess": "කැමරා ප්‍රවේශය",
@@ -1874,8 +1874,8 @@
   },
   "LocationAccess": {
     "Allow": "ඉඩ දෙන්න",
-    "AgreeAndContinue": "එකඟ වී ඉදිරියට යන්න",
-    "NotNow": "දැන් නොවේ",
+    "Continue": "ඉදිරියට යන්න",
+    "Cancel": "අවලංගු කරන්න",
     "OpenSettings": "සැකසුම් විවෘත කරන්න",
     "Requesting...": "ඉල්ලමින්...",
     "LocationAccess": "ස්ථාන ප්‍රවේශය",
@@ -1894,8 +1894,8 @@
   },
   "NotificationAccess": {
     "Allow": "ඉඩ දෙන්න",
-    "AgreeAndContinue": "එකඟ වී ඉදිරියට යන්න",
-    "NotNow": "දැන් නොවේ",
+    "Continue": "ඉදිරියට යන්න",
+    "Cancel": "අවලංගු කරන්න",
     "OpenSettings": "සැකසුම් විවෘත කරන්න",
     "Requesting...": "ඉල්ලමින් පවතී...",
     "NotificationAccess": "දැනුම්දීම් ප්‍රවේශය",
