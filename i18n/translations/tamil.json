@@ -1857,8 +1857,8 @@
   },
   "CameraAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோரிக்கை விடுக்கப்படுகிறது...",
     "CameraAccess": "கமரா அனுமதிக்கவும்",
@@ -1874,8 +1874,8 @@
   },
   "LocationAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோருகிறது...",
     "LocationAccess": "இருப்பிட அணுகல்",
@@ -1894,8 +1894,8 @@
   },
   "NotificationAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோருகிறது...",
     "NotificationAccess": "அறிவிப்புகளைப் பெறுவதற்கான அனுமதி",

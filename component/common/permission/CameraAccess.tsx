@@ -100,7 +100,7 @@ const CameraAccess: React.FC<CameraAccessProps> = ({
             "Camera access is required. Please enable it in settings.",
           [
             {
-              text: t("CameraAccess.NotNow") || "Not Now",
+              text: t("CameraAccess.Cancel") || "Cancel",
               style: "cancel",
               onPress: handleDenyOrClose,
             },
@@ -217,7 +217,7 @@ const CameraAccess: React.FC<CameraAccessProps> = ({
               onPress={requestCameraPermission}
               activeOpacity={0.8}
               disabled={isLoading}
-              className="w-full mb-3"
+              className="w-full"
               style={{ borderRadius: 999, overflow: "hidden" }}
             >
               <LinearGradient
@@ -230,6 +230,7 @@ const CameraAccess: React.FC<CameraAccessProps> = ({
                   alignItems: "center",
                   justifyContent: "center",
                   width: "100%",
+                  paddingHorizontal: 16,
                 }}
               >
                 <View className="flex-row items-center justify-center">
@@ -239,24 +240,17 @@ const CameraAccess: React.FC<CameraAccessProps> = ({
                     color="#FFFFFF"
                     style={{ marginRight: 8 }}
                   />
-                  <Text className="text-white font-extrabold text-base tracking-wide">
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    className="text-white font-extrabold text-base tracking-wide"
+                  >
                     {isLoading
                       ? t("CameraAccess.Requesting...") || "Requesting..."
-                      : t("CameraAccess.AgreeAndContinue") ||
-                        "Agree & Continue"}
+                      : t("CameraAccess.Continue") || "Continue"}
                   </Text>
                 </View>
               </LinearGradient>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={handleDenyOrClose}
-              activeOpacity={0.7}
-              className="py-3 px-6 items-center justify-center"
-            >
-              <Text className="text-gray-400 font-semibold text-sm">
-                {t("CameraAccess.NotNow") || "Not Now"}
-              </Text>
             </TouchableOpacity>
           </View>
         </View>

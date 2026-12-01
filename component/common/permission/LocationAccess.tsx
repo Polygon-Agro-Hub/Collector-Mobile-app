@@ -110,7 +110,7 @@ const LocationAccess: React.FC<LocationAccessProps> = ({
             "Location access is required for this feature. Please enable it in settings.",
           [
             {
-              text: t("LocationAccess.NotNow") || "Not Now",
+              text: t("LocationAccess.Cancel") || "Cancel",
               style: "cancel",
               onPress: handleNotNowPress,
             },
@@ -129,7 +129,7 @@ const LocationAccess: React.FC<LocationAccessProps> = ({
           "Unable to request location permission. Please try again.",
         [
           {
-            text: t("LocationAccess.NotNow") || "Not Now",
+            text: t("LocationAccess.Cancel") || "Cancel",
             onPress: handleNotNowPress,
           },
           { text: t("Main.OK") || "OK" },
@@ -255,7 +255,7 @@ const LocationAccess: React.FC<LocationAccessProps> = ({
               onPress={requestLocationPermission}
               activeOpacity={0.8}
               disabled={isLoading}
-              className="w-full mb-3"
+              className="w-full"
               style={{ borderRadius: 999, overflow: "hidden" }}
             >
               <LinearGradient
@@ -268,6 +268,7 @@ const LocationAccess: React.FC<LocationAccessProps> = ({
                   alignItems: "center",
                   justifyContent: "center",
                   width: "100%",
+                  paddingHorizontal: 16,
                 }}
               >
                 <View className="flex-row items-center justify-center">
@@ -277,24 +278,17 @@ const LocationAccess: React.FC<LocationAccessProps> = ({
                     color="#FFFFFF"
                     style={{ marginRight: 8 }}
                   />
-                  <Text className="text-white font-extrabold text-base tracking-wide">
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    className="text-white font-extrabold text-base tracking-wide"
+                  >
                     {isLoading
                       ? t("LocationAccess.Requesting...") || "Requesting..."
-                      : t("LocationAccess.AgreeAndContinue") ||
-                        "Agree & Continue"}
+                      : t("LocationAccess.Continue") || "Continue"}
                   </Text>
                 </View>
               </LinearGradient>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={handleNotNowPress}
-              activeOpacity={0.7}
-              className="py-3 px-6 items-center justify-center"
-            >
-              <Text className="text-gray-400 font-semibold text-sm">
-                {t("LocationAccess.NotNow") || "Not Now"}
-              </Text>
             </TouchableOpacity>
           </View>
         </View>

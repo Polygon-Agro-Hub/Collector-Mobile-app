@@ -1857,8 +1857,8 @@
   },
   "CameraAccess": {
     "Allow": "Allow",
-    "AgreeAndContinue": "Agree & Continue",
-    "NotNow": "Not Now",
+    "Continue": "Continue",
+    "Cancel": "Cancel",
     "OpenSettings": "Open Settings",
     "Requesting...": "Requesting...",
     "CameraAccess": "Camera Access",
@@ -1874,8 +1874,8 @@
   },
   "LocationAccess": {
     "Allow": "Allow",
-    "AgreeAndContinue": "Agree & Continue",
-    "NotNow": "Not Now",
+    "Continue": "Continue",
+    "Cancel": "Cancel",
     "OpenSettings": "Open Settings",
     "Requesting...": "Requesting...",
     "LocationAccess": "Location Access",
@@ -1894,8 +1894,8 @@
   },
   "NotificationAccess": {
     "Allow": "Allow",
-    "AgreeAndContinue": "Agree & Continue",
-    "NotNow": "Not Now",
+    "Continue": "Continue",
+    "Cancel": "Cancel",
     "OpenSettings": "Open Settings",
     "Requesting...": "Requesting...",
     "NotificationAccess": "Notification Access",
