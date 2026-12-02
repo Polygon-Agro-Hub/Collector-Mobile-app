@@ -508,7 +508,8 @@
     "Authentication token not found": "அங்கீகார டோக்கன் கிடைக்கவில்லை.",
     "Authentication failed. Please login again.": "அங்கீகாரம் தோல்வியடைந்தது. தயவுசெய்து மீண்டும் உள்நுழையவும்.",
     "Failed to check pension status": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது.",
-    "Failed to check pension status. Please try again.": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்."
+    "Failed to check pension status. Please try again.": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.",
+    "ShiftEndedForToday": "இன்றைய பணி முடிவடைந்துள்ளது!"
   },
   "UnregisteredCropDetails": {
     "LNG": "ta",
@@ -2206,5 +2207,16 @@
     "NotFoundMessage": "சேமிக்கப்பட்ட விவரங்கள் எதுவும் இல்லை. கடவுச்சொல்லைப் பயன்படுத்தி உள்நுழையவும்.",
     "CredentialsRequiredTitle": "விவரங்கள் தேவை",
     "CredentialsRequiredMessage": "பயோமெட்ரிக் உள்நுழைவை இயக்க உங்கள் பணியாளர் ஐடி மற்றும் கடவுச்சொல்லை உள்ளிடவும்."
+  },
+  "EndShift": {
+    "RequestToCloseShift": "பணியை முடிக்கக் கோரவும்",
+    "ShiftEndedTitle": "பணி முடிந்தது!",
+    "ShiftEndedDesc": "இன்றைய உங்கள் சேகரிப்பு பணி முடிவடைந்துள்ளது",
+    "ConfirmTitle": "பணியை முடிக்கக் கோரவா?",
+    "ConfirmMessage": "இன்றைய சேகரிப்பு பணியை முடிப்பதற்கான கோரிக்கையை அனுப்ப விரும்புகிறீர்களா?",
+    "SendRequest": "கோரிக்கை அனுப்பவும்",
+    "Cancel": "ரத்து செய்",
+    "SuccessTitle": "கோரிக்கை அனுப்பப்பட்டது",
+    "SuccessMessage": "இன்றைய சேகரிப்பு பணியை முடிப்பதற்கான உங்கள் கோரிக்கை அனுப்பப்பட்டது."
   }
 }

@@ -52,6 +52,7 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
   const [farmerLanguage, setFarmerLanguage] = useState("");
   const [loading, setLoading] = useState<boolean>(true);
   const [checkingPensionStatus, setCheckingPensionStatus] = useState(false);
+  const [isShiftEnded, setIsShiftEnded] = useState<boolean>(false);
   const { t } = useTranslation();
 
   const route = useRoute<FarmerQrRouteProp>();
@@ -69,6 +70,30 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
     };
     fetchJobRole();
   }, []);
+
+  const fetchShiftStatus = useCallback(async () => {
+    try {
+      const token = store.getState().auth.token;
+      if (!token) return;
+
+      const shiftRes = await axios.get(
+        `${environment.API_BASE_URL}api/shift/status`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
+
+      if (shiftRes.data?.success && shiftRes.data?.data) {
+        setIsShiftEnded(Number(shiftRes.data.data.isEnded) === 1);
+      }
+    } catch (error) {
+      console.error("Error fetching shift status in FarmerQr:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchShiftStatus();
+  }, [fetchShiftStatus]);
 
   useEffect(() => {
     const fetchFarmerData = async () => {
@@ -291,6 +316,7 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
 
   useFocusEffect(
     useCallback(() => {
+      fetchShiftStatus();
       const subscription = BackHandler.addEventListener(
         "hardwareBackPress",
         () => {
@@ -299,7 +325,7 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
         },
       );
       return () => subscription.remove();
-    }, [handleBackPress]),
+    }, [handleBackPress, fetchShiftStatus]),
   );
 
   return (
@@ -377,11 +403,29 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
                 )}
               </View>
 
-              {/* Collect Button - Centered */}
+              {/* Shift Ended Notice & Collect Button - Centered */}
               <View className="items-center mb-6 mx-4">
+                {isShiftEnded && (
+                  <View className="flex-row items-center justify-center mb-2.5">
+                    <MaterialIcons
+                      name="error"
+                      size={18}
+                      color="#980775"
+                      style={{ marginRight: 6 }}
+                    />
+                    <Text className="text-[#980775] text-sm font-semibold">
+                      {t(
+                        "FarmerQr.ShiftEndedForToday",
+                        "Shift has been ended for today!",
+                      )}
+                    </Text>
+                  </View>
+                )}
                 <TouchableOpacity
                   className={`rounded-full items-center justify-center ${
-                    !farmerQRCode ? "bg-gray-400" : "bg-[#980775]"
+                    !farmerQRCode || isShiftEnded
+                      ? "bg-[#A3A3A3]"
+                      : "bg-[#980775]"
                   }`}
                   onPress={() =>
                     navigation.navigate("Main", {
@@ -389,13 +433,13 @@ const FarmerQr: React.FC<FarmerQrProps> = ({ navigation }) => {
                       params: { userId, farmerPhone, farmerLanguage },
                     } as any)
                   }
-                  disabled={!farmerQRCode}
+                  disabled={!farmerQRCode || isShiftEnded}
                   style={{
                     shadowColor: "#000000",
                     shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.25,
+                    shadowOpacity: !farmerQRCode || isShiftEnded ? 0.08 : 0.25,
                     shadowRadius: 10,
-                    elevation: 6,
+                    elevation: !farmerQRCode || isShiftEnded ? 2 : 6,
                     width: 293,
                     height: 50,
                   }}
