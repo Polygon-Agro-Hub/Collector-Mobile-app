@@ -508,7 +508,8 @@
     "Authentication token not found": "සත්‍යාපන ටෝකනය හමු නොවීය.",
     "Authentication failed. Please login again.": "සත්‍යාපනය අසමත් විය. කරුණාකර නැවත පුරනය වන්න.",
     "Failed to check pension status": "විශ්‍රාම වැටුප් තත්ත්වය පරීක්ෂා කිරීමට අසමත් විය.",
-    "Failed to check pension status. Please try again.": "විශ්‍රාම වැටුප් තත්ත්වය පරීක්ෂා කිරීමට අසමත් විය. කරුණාකර නැවත උත්සාහ කරන්න."
+    "Failed to check pension status. Please try again.": "විශ්‍රාම වැටුප් තත්ත්වය පරීක්ෂා කිරීමට අසමත් විය. කරුණාකර නැවත උත්සාහ කරන්න.",
+    "ShiftEndedForToday": "අද දින සඳහා වැඩ මුරය අවසන් කර ඇත!"
   },
   "UnregisteredCropDetails": {
     "LNG": "si",
@@ -2206,5 +2207,16 @@
     "NotFoundMessage": "සුරකින ලද තොරතුරු හමු නොවීය. ඇඟිලි සලකුණ සක්‍රීය කිරීමට කරුණාකර මුරපදය මඟින් ඇතුළු වන්න.",
     "CredentialsRequiredTitle": "තොරතුරු අවශ්‍යයි",
     "CredentialsRequiredMessage": "ඇඟිලි සලකුණ සක්‍රීය කිරීමට කරුණාකර සේවක අංකය සහ මුරපදය ඇතුළත් කරන්න."
+  },
+  "EndShift": {
+    "RequestToCloseShift": "වැඩ මුරය අවසන් කිරීමට ඉල්ලන්න",
+    "ShiftEndedTitle": "වැඩ මුරය අවසන්!",
+    "ShiftEndedDesc": "අද දින සඳහා ඔබගේ එකතු කිරීමේ වැඩ මුරය අවසන් වී ඇත",
+    "ConfirmTitle": "වැඩ මුරය අවසන් කිරීමට ඉල්ලන්නද?",
+    "ConfirmMessage": "අද දින එකතු කිරීමේ වැඩ මුරය අවසන් කිරීමට ඉල්ලීමක් යැවීමට ඔබට විශ්වාසද?",
+    "SendRequest": "ඉල්ලීම යවන්න",
+    "Cancel": "අවලංගු කරන්න",
+    "SuccessTitle": "ඉල්ලීම යවන ලදී",
+    "SuccessMessage": "අද දින එකතු කිරීමේ වැඩ මුරය අවසන් කිරීමේ ඉල්ලීම යවන ලදී."
   }
 }

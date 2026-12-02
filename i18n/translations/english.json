@@ -508,7 +508,8 @@
     "Authentication token not found": "Authentication token not found",
     "Authentication failed. Please login again.": "Authentication failed. Please login again.",
     "Failed to check pension status": "Failed to check pension status",
-    "Failed to check pension status. Please try again.": "Failed to check pension status. Please try again."
+    "Failed to check pension status. Please try again.": "Failed to check pension status. Please try again.",
+    "ShiftEndedForToday": "Shift has been ended for today!"
   },
   "UnregisteredCropDetails": {
     "LNG": "en",
@@ -2206,5 +2207,16 @@
     "NotFoundMessage": "No saved credentials found. Please sign in with your password to re-enable biometrics.",
     "CredentialsRequiredTitle": "Credentials Required",
     "CredentialsRequiredMessage": "Please enter your Employee ID and Password to enable biometric login."
+  },
+  "EndShift": {
+    "RequestToCloseShift": "Request to Close the Shift",
+    "ShiftEndedTitle": "Shift Ended!",
+    "ShiftEndedDesc": "Your collection shift has ended for today",
+    "ConfirmTitle": "Request to Close Shift?",
+    "ConfirmMessage": "Are you sure you want to send a request to end the collection shift for today?",
+    "SendRequest": "Send Request",
+    "Cancel": "Cancel",
+    "SuccessTitle": "Request Sent",
+    "SuccessMessage": "Your request to end today's collection shift has been sent."
   }
 }
