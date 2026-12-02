@@ -1842,7 +1842,11 @@
     "Purchase Confirmed": "Purchase Confirmed",
     "The Product Has Been Purchased Successfully": "The Product Has Been Purchased Successfully",
     "Failed to submit purchase. Please try again.": "Failed to submit purchase. Please try again.",
-    "Go Back": "Go Back"
+    "Go Back": "Go Back",
+    "FilterByCollectionDate": "Filter By Collection Date",
+    "AccessDeniedTitle": "Access Denied!",
+    "DeadlineExceededMessage": "The shortage for {{collectionDate}} cannot be collected after 12:00 PM on {{deadlineDate}}.",
+    "NoShortagesForDate": "- You don't have any products assigned for purchase on this date. -"
   },
   "AlertModal": {
     "Error": "Error!",

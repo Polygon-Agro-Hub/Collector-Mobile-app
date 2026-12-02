@@ -1842,7 +1842,11 @@
     "Purchase Confirmed": "මිලදී ගැනීම තහවුරු විය",
     "The Product Has Been Purchased Successfully": "නිෂ්පාදනය සාර්ථකව මිලදී ගන්නා ලදී",
     "Failed to submit purchase. Please try again.": "මිලදී ගැනීම ඉදිරිපත් කිරීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
-    "Go Back": "ආපසු යන්න"
+    "Go Back": "ආපසු යන්න",
+    "FilterByCollectionDate": "එකතු කළ දිනය අනුව පෙරන්න",
+    "AccessDeniedTitle": "ප්‍රවේශය ප්‍රතික්ෂේප විය!",
+    "DeadlineExceededMessage": "{{collectionDate}} දින හිඟය {{deadlineDate}} දින ප.ව. 12:00 න් පසු එකතු කළ නොහැක.",
+    "NoShortagesForDate": "- මෙම දිනය සඳහා මිලදී ගැනීමට ඔබට කිසිදු නිෂ්පාදනයක් පවරා නොමැත. -"
   },
   "AlertModal": {
     "Error": "දෝෂයකි!",
