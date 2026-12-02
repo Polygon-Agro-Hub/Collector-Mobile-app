@@ -5,6 +5,7 @@ import {
   Text,
   TouchableOpacity,
   TouchableWithoutFeedback,
+  ActivityIndicator,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +15,7 @@ export interface FinalizeConfirmationModalProps {
   message?: string;
   confirmText?: string;
   cancelText?: string;
+  loading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -24,6 +26,7 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
   message,
   confirmText,
   cancelText,
+  loading = false,
   onConfirm,
   onCancel,
 }) => {
@@ -46,9 +49,9 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
       transparent
       visible={visible}
       animationType="fade"
-      onRequestClose={onCancel}
+      onRequestClose={loading ? () => {} : onCancel}
     >
-      <TouchableWithoutFeedback onPress={onCancel}>
+      <TouchableWithoutFeedback onPress={loading ? undefined : onCancel}>
         <View
           style={{
             flex: 1,
@@ -108,6 +111,7 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={onConfirm}
+                disabled={loading}
                 style={{
                   width: "100%",
                   height: 50,
@@ -116,6 +120,7 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
                   alignItems: "center",
                   justifyContent: "center",
                   marginBottom: 12,
+                  opacity: loading ? 0.75 : 1,
                   shadowColor: "#000000",
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.2,
@@ -123,22 +128,27 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
                   elevation: 4,
                 }}
               >
-                <Text
-                  style={{
-                    color: "#FFFFFF",
-                    fontSize: 16,
-                    fontWeight: "bold",
-                    textAlign: "center",
-                  }}
-                >
-                  {displayConfirmText}
-                </Text>
+                {loading ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text
+                    style={{
+                      color: "#FFFFFF",
+                      fontSize: 16,
+                      fontWeight: "bold",
+                      textAlign: "center",
+                    }}
+                  >
+                    {displayConfirmText}
+                  </Text>
+                )}
               </TouchableOpacity>
 
               {/* Secondary Cancel Button (Slate Grey #708596) */}
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={onCancel}
+                disabled={loading}
                 style={{
                   width: "100%",
                   height: 50,
@@ -146,6 +156,7 @@ export const FinalizeConfirmationModal: React.FC<FinalizeConfirmationModalProps>
                   borderRadius: 25,
                   alignItems: "center",
                   justifyContent: "center",
+                  opacity: loading ? 0.6 : 1,
                   shadowColor: "#000000",
                   shadowOffset: { width: 0, height: 2 },
                   shadowOpacity: 0.1,
