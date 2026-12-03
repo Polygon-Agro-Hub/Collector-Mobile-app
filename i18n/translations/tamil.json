@@ -1842,7 +1842,11 @@
     "Purchase Confirmed": "கொள்வனவு உறுதிப்படுத்தப்பட்டது",
     "The Product Has Been Purchased Successfully": "பொருள் வெற்றிகரமாகக் கொள்வனவு செய்யப்பட்டது",
     "Failed to submit purchase. Please try again.": "கொள்வனவு விவரங்களைச் சமர்ப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-    "Go Back": "பின்னால் செல்லவும்"
+    "Go Back": "பின்னால் செல்லவும்",
+    "FilterByCollectionDate": "சேகரிப்பு தேதி மூலம் வடிகட்டவும்",
+    "AccessDeniedTitle": "அணுகல் மறுக்கப்பட்டது!",
+    "DeadlineExceededMessage": "{{collectionDate}} தேதிக்கான பற்றாக்குறையை {{deadlineDate}} மதியம் 12:00 மணிக்குப் பிறகு சேகரிக்க முடியாது.",
+    "NoShortagesForDate": "- இந்த தேதியில் கொள்வனவு செய்வதற்காக உங்களுக்கு எந்தப் பொருட்களும் ஒதுக்கப்படவில்லை. -"
   },
   "AlertModal": {
     "Error": "பிழை!",

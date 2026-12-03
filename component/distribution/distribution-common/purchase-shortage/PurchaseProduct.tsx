@@ -137,6 +137,10 @@ export default function PurchaseProduct({
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [successModalVisible, setSuccessModalVisible] =
     useState<boolean>(false);
+  const [deadlineModal, setDeadlineModal] = useState<{
+    visible: boolean;
+    message: string;
+  }>({ visible: false, message: "" });
   const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
 
   useEffect(() => {
@@ -270,10 +274,23 @@ export default function PurchaseProduct({
       setSuccessModalVisible(true);
     } catch (err: any) {
       console.error("Error submitting purchase:", err);
+      const errData = err?.response?.data;
+      if (errData?.code === "DEADLINE_EXCEEDED" || err?.response?.status === 403) {
+        const msg =
+          errData?.collectionDateDisplay && errData?.deadlineDateDisplay
+            ? t("PurchaseShortage.DeadlineExceededMessage", {
+                collectionDate: errData.collectionDateDisplay,
+                deadlineDate: errData.deadlineDateDisplay,
+                defaultValue: `The shortage for ${errData.collectionDateDisplay} cannot be collected after 12:00 PM on ${errData.deadlineDateDisplay}.`,
+              })
+            : errData?.message ||
+              "Collection deadline has passed for this shortage.";
+        setDeadlineModal({ visible: true, message: msg });
+        return;
+      }
       Alert.alert(
         "Submission Error",
-        err.response?.data?.message ||
-        "Failed to submit purchase. Please try again.",
+        errData?.message || "Failed to submit purchase. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -595,6 +612,20 @@ export default function PurchaseProduct({
           showOkButton={true}
           onClose={() => {
             setSuccessModalVisible(false);
+            navigation.navigate("PurchaseShortage");
+          }}
+        />
+
+        {/* Deadline Exceeded Modal */}
+        <AlertModal
+          visible={deadlineModal.visible}
+          title={t("PurchaseShortage.AccessDeniedTitle", "Access Denied!")}
+          message={deadlineModal.message}
+          type="error"
+          autoClose={false}
+          showOkButton={true}
+          onClose={() => {
+            setDeadlineModal({ visible: false, message: "" });
             navigation.navigate("PurchaseShortage");
           }}
         />
