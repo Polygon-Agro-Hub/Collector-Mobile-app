@@ -1,5 +1,5 @@
 import store from "@/services/reducxStore";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import {
   View,
   Text,
@@ -70,6 +70,16 @@ const formatKg = (val: number | string | undefined | null): string => {
   return String(rounded);
 };
 
+const sortAlphabetically = (
+  list: ShortageProductItem[],
+): ShortageProductItem[] => {
+  return [...list].sort((a, b) =>
+    (a.name || "").localeCompare(b.name || "", undefined, {
+      sensitivity: "base",
+    }),
+  );
+};
+
 export default function PurchaseShortage({
   route,
   navigation,
@@ -96,6 +106,16 @@ export default function PurchaseShortage({
     deadlineDate: "",
   });
 
+  // Latest server offset, readable inside focus callbacks without re-creating them
+  const serverOffsetRef = useRef<number>(0);
+  // Latest selected date, readable inside focus callbacks
+  const selectedDateRef = useRef<Date>(selectedDate);
+  selectedDateRef.current = selectedDate;
+  // True while the user is on the PurchaseProduct detail screen
+  const returningFromDetailRef = useRef<boolean>(false);
+  // Used to ignore out-of-order / stale responses
+  const requestIdRef = useRef<number>(0);
+
   const insets = useSafeAreaInsets();
 
   useFocusEffect(
@@ -112,25 +132,16 @@ export default function PurchaseShortage({
     }, [navigation]),
   );
 
-  const sortAlphabetically = (
-    list: ShortageProductItem[],
-  ): ShortageProductItem[] => {
-    return [...list].sort((a, b) =>
-      (a.name || "").localeCompare(b.name || "", undefined, {
-        sensitivity: "base",
-      }),
-    );
-  };
-
   const fetchShortages = useCallback(
-    async (dateToFetch: Date = selectedDate, isPullRefresh = false) => {
+    async (dateToFetch: Date, isPullRefresh = false) => {
+      const requestId = ++requestIdRef.current;
       try {
         if (!isPullRefresh) {
           setLoading(true);
         }
+
         if (route?.params?.products && Array.isArray(route.params.products)) {
           setProducts(sortAlphabetically(route.params.products));
-          setLoading(false);
           return;
         }
 
@@ -144,16 +155,22 @@ export default function PurchaseShortage({
           },
         );
 
+        // A newer request has been started; ignore this response
+        if (requestId !== requestIdRef.current) return;
+
         if (typeof res.data?.serverTimeMs === "number") {
-          setServerOffsetMs(res.data.serverTimeMs - Date.now());
+          const offset = res.data.serverTimeMs - Date.now();
+          serverOffsetRef.current = offset;
+          setServerOffsetMs(offset);
         }
 
-        if (res.data && res.data.success && Array.isArray(res.data.data)) {
+        if (res.data?.success && Array.isArray(res.data.data)) {
           setProducts(sortAlphabetically(res.data.data));
         } else {
           setProducts([]);
         }
       } catch (err) {
+        if (requestId !== requestIdRef.current) return;
         console.error("Error fetching shortages:", err);
         if (route?.params?.products && Array.isArray(route.params.products)) {
           setProducts(sortAlphabetically(route.params.products));
@@ -161,22 +178,38 @@ export default function PurchaseShortage({
           setProducts([]);
         }
       } finally {
-        setLoading(false);
+        if (requestId === requestIdRef.current) {
+          setLoading(false);
+        }
       }
     },
-    [route?.params?.products, selectedDate],
+    [route?.params?.products],
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await fetchShortages(selectedDate, true);
+    await fetchShortages(selectedDateRef.current, true);
     setRefreshing(false);
-  }, [fetchShortages, selectedDate]);
+  }, [fetchShortages]);
 
+  // Runs every time the screen gains focus.
+  // - Tab opened / re-entered  -> reset the filter to today (Colombo time)
+  // - Returning from PurchaseProduct -> keep the user's chosen date
   useFocusEffect(
     useCallback(() => {
-      fetchShortages(selectedDate);
-    }, [fetchShortages, selectedDate]),
+      let dateToUse: Date;
+
+      if (returningFromDetailRef.current) {
+        returningFromDetailRef.current = false;
+        dateToUse = selectedDateRef.current;
+      } else {
+        dateToUse = getColomboTodayDate(serverOffsetRef.current);
+        setSelectedDate(dateToUse);
+        setShowDatePicker(false);
+      }
+
+      fetchShortages(dateToUse);
+    }, [fetchShortages]),
   );
 
   const evaluateItemDeadline = (item: ShortageProductItem) => {
@@ -228,6 +261,8 @@ export default function PurchaseShortage({
       return;
     }
 
+    // Keep the chosen date when coming back from the detail screen
+    returningFromDetailRef.current = true;
     navigation.navigate("PurchaseProduct", { product: item });
   };
 
