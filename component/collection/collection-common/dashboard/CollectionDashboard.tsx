@@ -85,6 +85,7 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
     return totalMinutes >= 12 * 60 + 1 && totalMinutes <= 23 * 60 + 59;
   };
 
+  const [hasShiftAssigned, setHasShiftAssigned] = useState<boolean>(false);
   const [isShiftEnded, setIsShiftEnded] = useState<boolean>(false);
   const [isShiftWindowActive, setIsShiftWindowActive] = useState<boolean>(() =>
     checkColomboShiftWindow(),
@@ -207,15 +208,22 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
 
       if (response.data?.success && response.data?.data) {
         const shiftData = response.data.data;
-        setIsShiftEnded(Number(shiftData.isEnded) === 1);
+        const assigned = Boolean(shiftData.hasShiftAssigned);
+        setHasShiftAssigned(assigned);
+        setIsShiftEnded(assigned && Number(shiftData.isEnded) === 1);
         if (typeof shiftData.withinShiftWindow === "boolean") {
           setIsShiftWindowActive(shiftData.withinShiftWindow);
         } else {
           setIsShiftWindowActive(checkColomboShiftWindow());
         }
+      } else {
+        setHasShiftAssigned(false);
+        setIsShiftEnded(false);
       }
     } catch (error) {
       console.error("❌ Failed to fetch shift status:", error);
+      setHasShiftAssigned(false);
+      setIsShiftEnded(false);
       setIsShiftWindowActive(checkColomboShiftWindow());
     }
   };
@@ -409,7 +417,11 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
     }
 
     const renderSwipeEndShiftButton = () => {
-      if (jobRole !== ROLES.COLLECTION_MANAGER || !isShiftWindowActive) {
+      if (
+        jobRole !== ROLES.COLLECTION_MANAGER ||
+        !isShiftWindowActive ||
+        !hasShiftAssigned
+      ) {
         return null;
       }
       return (

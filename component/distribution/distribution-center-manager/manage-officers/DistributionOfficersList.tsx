@@ -113,7 +113,7 @@ const DistributionOfficersList: React.FC<CollectionOfficersListProps> = ({
           },
           body: JSON.stringify({
             collectionOfficerId: selectedOfficer.collectionOfficerId,
-            jobRole: "Distribution Officer",
+            jobRole: selectedOfficer.jobRole || "Distribution Officer",
           }),
         },
       );
@@ -131,6 +131,10 @@ const DistributionOfficersList: React.FC<CollectionOfficersListProps> = ({
       const data = await res.json();
 
       if (data.status === "success") {
+        const disclaimedId = selectedOfficer.collectionOfficerId;
+        setOfficers((prev) =>
+          prev.filter((o) => o.collectionOfficerId !== disclaimedId),
+        );
         setDetailsModalVisible(false);
         setSelectedOfficer(null);
         Alert.alert(
@@ -138,7 +142,7 @@ const DistributionOfficersList: React.FC<CollectionOfficersListProps> = ({
           t("DisclaimOfficer.Employee successfully disclaimed.") ||
             "Disclaim Staff Successful.",
         );
-        fetchOfficers();
+        await fetchOfficers();
       } else {
         Alert.alert(
           t("Error.error") || "Error",
@@ -220,9 +224,11 @@ const DistributionOfficersList: React.FC<CollectionOfficersListProps> = ({
 
         setOfficers([...sortedApproved, ...sortedNotApproved]);
       } else {
+        setOfficers([]);
         setErrorMessage(t("Error.Failed to fetch officers."));
       }
     } catch (error: any) {
+      setOfficers([]);
       if (error.response?.status === 404) {
         setErrorMessage(t("Error.No officers available."));
       } else {
@@ -281,12 +287,12 @@ const DistributionOfficersList: React.FC<CollectionOfficersListProps> = ({
   const officersList = officers.filter((o) => !isDriver(o.jobRole));
   const driversList = officers.filter((o) => isDriver(o.jobRole));
 
-  const officersCount = officersList.length || officers.length;
+  const officersCount = officersList.length;
   const driversCount = driversList.length;
 
   useEffect(() => {
     if (activeTab === "Officers") {
-      setFilteredOfficers(officersList.length > 0 ? officersList : officers);
+      setFilteredOfficers(officersList);
     } else {
       setFilteredOfficers(driversList);
     }
