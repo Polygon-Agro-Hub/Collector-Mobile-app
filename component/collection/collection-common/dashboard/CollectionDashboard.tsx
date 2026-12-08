@@ -23,10 +23,12 @@ import CollectionDashboardSkeleton from "@/component/components/skeletons/Collec
 import { useSelector } from "react-redux";
 import { RootState } from "@/services/reducxStore";
 import { ROLES } from "@/constants/user-roles";
-import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { MaterialIcons, MaterialCommunityIcons, Ionicons } from "@expo/vector-icons";
 import NetInfo from "@react-native-community/netinfo";
 import { wifiScaleService, ScaleStatus } from "@/services/scale/wifiScaleService";
 import { ScaleSelectModal } from "@/component/components/popup/ScaleSelectModal";
+import SwipeToConfirmButton from "@/component/components/buttons/SwipeToConfirmButton";
+import { FinalizeConfirmationModal } from "@/component/components/popup/FinalizeConfirmationModal";
 
 type CollectionDashboardNavigationProps = StackNavigationProp<
   RootStackParamList,
@@ -74,6 +76,23 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
   const [isScaleModalVisible, setIsScaleModalVisible] = useState<boolean>(false);
   const [scaleStatus, setScaleStatus] = useState<ScaleStatus>(wifiScaleService.getStatus());
   const [isWifiEnabled, setIsWifiEnabled] = useState<boolean>(true);
+
+  // Shift End Request State
+  const checkColomboShiftWindow = () => {
+    const colomboMs = Date.now() + 330 * 60 * 1000;
+    const colomboDate = new Date(colomboMs);
+    const totalMinutes = colomboDate.getUTCHours() * 60 + colomboDate.getUTCMinutes();
+    return totalMinutes >= 12 * 60 + 1 && totalMinutes <= 23 * 60 + 59;
+  };
+
+  const [hasShiftAssigned, setHasShiftAssigned] = useState<boolean>(false);
+  const [isShiftEnded, setIsShiftEnded] = useState<boolean>(false);
+  const [isShiftWindowActive, setIsShiftWindowActive] = useState<boolean>(() =>
+    checkColomboShiftWindow(),
+  );
+  const [isEndShiftModalVisible, setIsEndShiftModalVisible] = useState<boolean>(false);
+  const [isSubmittingEndShift, setIsSubmittingEndShift] = useState<boolean>(false);
+  const [isSwipingShift, setIsSwipingShift] = useState<boolean>(false);
 
   useEffect(() => {
     const unsubscribe = wifiScaleService.subscribe((status) => {
@@ -175,25 +194,119 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
     }
   };
 
+  const fetchShiftStatus = async () => {
+    try {
+      const token = store.getState().auth.token;
+      if (!token) return;
+
+      const response = await axios.get(
+        `${environment.API_BASE_URL}api/shift/status`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
+
+      if (response.data?.success && response.data?.data) {
+        const shiftData = response.data.data;
+        const assigned = Boolean(shiftData.hasShiftAssigned);
+        setHasShiftAssigned(assigned);
+        setIsShiftEnded(assigned && Number(shiftData.isEnded) === 1);
+        if (typeof shiftData.withinShiftWindow === "boolean") {
+          setIsShiftWindowActive(shiftData.withinShiftWindow);
+        } else {
+          setIsShiftWindowActive(checkColomboShiftWindow());
+        }
+      } else {
+        setHasShiftAssigned(false);
+        setIsShiftEnded(false);
+      }
+    } catch (error) {
+      console.error("❌ Failed to fetch shift status:", error);
+      setHasShiftAssigned(false);
+      setIsShiftEnded(false);
+      setIsShiftWindowActive(checkColomboShiftWindow());
+    }
+  };
+
+  const handleConfirmEndShift = async () => {
+    if (isSubmittingEndShift || jobRole !== ROLES.COLLECTION_MANAGER) return;
+    setIsSubmittingEndShift(true);
+
+    try {
+      const token = store.getState().auth.token;
+      const officerId = store.getState().auth.id;
+
+      if (!token || !officerId) {
+        Alert.alert(t("Error.error"), t("Error.User not authenticated."));
+        setIsEndShiftModalVisible(false);
+        return;
+      }
+
+      const response = await axios.post(
+        `${environment.API_BASE_URL}api/shift/end-request`,
+        { officerId },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
+
+      if (response.data?.success) {
+        setIsShiftEnded(true);
+        setIsEndShiftModalVisible(false);
+        Alert.alert(
+          t("EndShift.SuccessTitle", "Request Sent"),
+          t(
+            "EndShift.SuccessMessage",
+            "Your request to end today's collection shift has been sent.",
+          ),
+        );
+      }
+    } catch (error: any) {
+      console.error("❌ Failed to send end shift request:", error);
+      const errData = error?.response?.data;
+      if (errData?.alreadyEnded) {
+        setIsShiftEnded(true);
+      }
+      setIsEndShiftModalVisible(false);
+      Alert.alert(
+        t("Error.error"),
+        errData?.message || t("Error.somethingWentWrong"),
+      );
+      await fetchShiftStatus();
+    } finally {
+      setIsSubmittingEndShift(false);
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       await fetchSelectedLanguage();
       await fetchUserProfile();
       await fetchTargetPercentage();
+      await fetchShiftStatus();
     };
     fetchData();
+
+    const timer = setInterval(() => {
+      setIsShiftWindowActive(checkColomboShiftWindow());
+    }, 30000);
+
+    return () => clearInterval(timer);
   }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
     await fetchUserProfile();
     await fetchTargetPercentage();
+    await fetchShiftStatus();
     setRefreshing(false);
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchSelectedLanguage();
+      fetchShiftStatus();
+      setIsShiftWindowActive(checkColomboShiftWindow());
       const onBackPress = () => true;
       BackHandler.addEventListener("hardwareBackPress", onBackPress);
       const subscription = BackHandler.addEventListener(
@@ -273,6 +386,60 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
       );
     }
 
+    if (isShiftEnded) {
+      return (
+        <View
+          className="bg-white w-full rounded-[28px] mt-3 p-4 border-[1.5px] border-[#E91233] shadow-lg"
+          style={{
+            shadowColor: "#E91233",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+            elevation: 3,
+          }}
+        >
+          <View className="flex-row justify-center items-center mb-1.5">
+            <View className="w-5 h-5 rounded bg-[#E91233] items-center justify-center mr-2">
+              <Ionicons name="close" size={14} color="#FFFFFF" />
+            </View>
+            <Text className="text-center text-[#E91233] font-bold text-base">
+              {t("EndShift.ShiftEndedTitle", "Shift Ended!")}
+            </Text>
+          </View>
+          <Text className="text-center text-[#5E7182] text-sm">
+            {t(
+              "EndShift.ShiftEndedDesc",
+              "Your collection shift has ended for today",
+            )}
+          </Text>
+        </View>
+      );
+    }
+
+    const renderSwipeEndShiftButton = () => {
+      if (
+        jobRole !== ROLES.COLLECTION_MANAGER ||
+        !isShiftWindowActive ||
+        !hasShiftAssigned
+      ) {
+        return null;
+      }
+      return (
+        <View className="mt-3">
+          <SwipeToConfirmButton
+            label={t(
+              "EndShift.RequestToCloseShift",
+              "Request to Close the Shift",
+            )}
+            onSwipeStart={() => setIsSwipingShift(true)}
+            onSwipeEnd={() => setIsSwipingShift(false)}
+            onSwipeComplete={() => setIsEndShiftModalVisible(true)}
+            disabled={isSubmittingEndShift}
+          />
+        </View>
+      );
+    };
+
     if (targetPercentage !== null && targetPercentage < 100) {
       return (
         <View className="bg-white w-full rounded-[28px] mt-3 p-4 border-[1px] border-[#DF9301] shadow-lg">
@@ -282,6 +449,7 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
           <Text className="text-center text-gray-500">
             {t(`${prefix}.Youhavenotachieved`)}
           </Text>
+          {renderSwipeEndShiftButton()}
         </View>
       );
     } else {
@@ -299,6 +467,7 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
           <Text className="text-center text-gray-500">
             {t(`${prefix}.Youhaveachieved`)}
           </Text>
+          {renderSwipeEndShiftButton()}
         </View>
       );
     }
@@ -544,6 +713,7 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
     <ScrollView
       className="flex-1 bg-white px-6 py-3"
       contentContainerStyle={{ flexGrow: 1 }}
+      scrollEnabled={!isSwipingShift}
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
@@ -850,6 +1020,24 @@ const CollectionDashboard: React.FC<CollectionDashboardProps> = ({ navigation })
       <ScaleSelectModal
         visible={isScaleModalVisible}
         onClose={() => setIsScaleModalVisible(false)}
+      />
+
+      <FinalizeConfirmationModal
+        visible={isEndShiftModalVisible}
+        title={t("EndShift.ConfirmTitle", "Request to Close Shift?")}
+        message={t(
+          "EndShift.ConfirmMessage",
+          "Are you sure you want to send a request to end the collection shift for today?",
+        )}
+        confirmText={t("EndShift.SendRequest", "Send Request")}
+        cancelText={t("EndShift.Cancel", "Cancel")}
+        loading={isSubmittingEndShift}
+        onConfirm={handleConfirmEndShift}
+        onCancel={() => {
+          if (!isSubmittingEndShift) {
+            setIsEndShiftModalVisible(false);
+          }
+        }}
       />
     </ScrollView>
   );

@@ -322,6 +322,7 @@
     "Language": "மொழி மாற்றம்",
     "View": "எனது QR குறியீடு",
     "ChangePassword": "கடவுச்சொல்லை மாற்றவும்",
+    "UseBiometrics": "எளிய உள்நுழைவு",
     "Quick Access to Scale": "எடை பார்க்கும் தராசை விரைவாகப் பயன்படுத்துதல்",
     "Complaints": "முறைப்பாடுகள்",
     "Report Complaint": "முறைப்பாட்டைப் பதிவு செய்",
@@ -353,14 +354,14 @@
     "LNG": "ta",
     "DailyTarget": "தினசரி இலக்கு",
     "MyTarget": "எனது இலக்கு",
-    "Todo": "முடித்தவை",
-    "Completed": "பூர்த்தி செய்யப்பட்டவை",
+    "Todo": "பணிகள்",
+    "Completed": "பூர்த்தியானவை",
     "No": "எண்",
     "Variety": "வகை",
     "Grade": "தரம்",
     "Target": "இலக்கு (kg)",
-    "Todo()": "முடித்தவை(kg)",
-    "Completedkg": "முடித்தவை (kg)",
+    "Todo()": "பணிகள் (kg)",
+    "Completedkg": "பூர்த்தியானவை (kg)",
     "noCompletedTargets": "பூர்த்தி செய்யப்பட்ட இலக்குகள் எதுவும் இல்லை.",
     "NoTodoItems": "இலக்கை அடையவில்லை",
     "Out": "வெளியே",
@@ -508,7 +509,8 @@
     "Authentication token not found": "அங்கீகார டோக்கன் கிடைக்கவில்லை.",
     "Authentication failed. Please login again.": "அங்கீகாரம் தோல்வியடைந்தது. தயவுசெய்து மீண்டும் உள்நுழையவும்.",
     "Failed to check pension status": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது.",
-    "Failed to check pension status. Please try again.": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்."
+    "Failed to check pension status. Please try again.": "ஓய்வூதிய நிலையைச் சரிபார்ப்பதில் தோல்வி ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.",
+    "ShiftEndedForToday": "இன்றைய பணி முடிவடைந்துள்ளது!"
   },
   "UnregisteredCropDetails": {
     "LNG": "ta",
@@ -765,8 +767,8 @@
   "CenterTarget": {
     "LNG": "ta",
     "CenterTarget": "நிலைய இலக்கு",
-    "Todo": "செய்ய",
-    "Completed": "முடிந்தது",
+    "Todo": "பணிகள்",
+    "Completed": "பூர்த்தியானவை",
     "No": "எண்",
     "Variety": "வகை",
     "Grade": "தரம்",
@@ -1819,9 +1821,9 @@
     "Collected": "சேகரிக்கப்பட்டது : ",
     "Collected : ": "சேகரிக்கப்பட்டது : ",
     "Collected :": "சேகரிக்கப்பட்டது : ",
-    "Price per kg": "ஒரு கிலோவிற்கான விலை : ",
-    "Price per kg : ": "ஒரு கிலோவிற்கான விலை : ",
-    "Price per kg :": "ஒரு கிலோவிற்கான விலை : ",
+    "Price per kg": "கி.கீ விலை : ",
+    "Price per kg : ": "கி.கீ விலை : ",
+    "Price per kg :": "கி.கீ விலை : ",
     "Buying Quantity in kg": "கொள்வனவு அளவு (kg)",
     "Enter Buying Quantity placeholder": "--வாங்கும் அளவை (kg) உள்ளிடவும்--",
     "Purchasing Price (Rs.)": "கொள்வனவு விலை (ரூ.)",
@@ -1841,7 +1843,11 @@
     "Purchase Confirmed": "கொள்வனவு உறுதிப்படுத்தப்பட்டது",
     "The Product Has Been Purchased Successfully": "பொருள் வெற்றிகரமாகக் கொள்வனவு செய்யப்பட்டது",
     "Failed to submit purchase. Please try again.": "கொள்வனவு விவரங்களைச் சமர்ப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-    "Go Back": "பின்னால் செல்லவும்"
+    "Go Back": "பின்னால் செல்லவும்",
+    "FilterByCollectionDate": "சேகரிப்பு தேதி மூலம் வடிகட்டவும்",
+    "AccessDeniedTitle": "அணுகல் மறுக்கப்பட்டது!",
+    "DeadlineExceededMessage": "{{collectionDate}} தேதிக்கான பற்றாக்குறையை {{deadlineDate}} மதியம் 12:00 மணிக்குப் பிறகு சேகரிக்க முடியாது.",
+    "NoShortagesForDate": "- இந்த தேதியில் கொள்வனவு செய்வதற்காக உங்களுக்கு எந்தப் பொருட்களும் ஒதுக்கப்படவில்லை. -"
   },
   "AlertModal": {
     "Error": "பிழை!",
@@ -1857,8 +1863,8 @@
   },
   "CameraAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "ஒப்புக்கொண்டு மேலும் தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோரிக்கை விடுக்கப்படுகிறது...",
     "CameraAccess": "கமரா அனுமதிக்கவும்",
@@ -1874,8 +1880,8 @@
   },
   "LocationAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோருகிறது...",
     "LocationAccess": "இருப்பிட அணுகல்",
@@ -1894,8 +1900,8 @@
   },
   "NotificationAccess": {
     "Allow": "அனுமதிக்கவும்",
-    "AgreeAndContinue": "ஒத்துழைத்து தொடரவும்",
-    "NotNow": "இப்போது இல்லை",
+    "Continue": "தொடரவும்",
+    "Cancel": "ரத்து செய்யவும்",
     "OpenSettings": "அமைப்புகளைத் திறக்கவும்",
     "Requesting...": "கோருகிறது...",
     "NotificationAccess": "அறிவிப்புகளைப் பெறுவதற்கான அனுமதி",
@@ -2206,5 +2212,16 @@
     "NotFoundMessage": "சேமிக்கப்பட்ட விவரங்கள் எதுவும் இல்லை. கடவுச்சொல்லைப் பயன்படுத்தி உள்நுழையவும்.",
     "CredentialsRequiredTitle": "விவரங்கள் தேவை",
     "CredentialsRequiredMessage": "பயோமெட்ரிக் உள்நுழைவை இயக்க உங்கள் பணியாளர் ஐடி மற்றும் கடவுச்சொல்லை உள்ளிடவும்."
+  },
+  "EndShift": {
+    "RequestToCloseShift": "பணியை முடிக்கக் கோரவும்",
+    "ShiftEndedTitle": "பணி முடிந்தது!",
+    "ShiftEndedDesc": "இன்றைய உங்கள் சேகரிப்பு பணி முடிவடைந்துள்ளது",
+    "ConfirmTitle": "பணியை முடிக்கக் கோரவா?",
+    "ConfirmMessage": "இன்றைய சேகரிப்பு பணியை முடிப்பதற்கான கோரிக்கையை அனுப்ப விரும்புகிறீர்களா?",
+    "SendRequest": "கோரிக்கை அனுப்பவும்",
+    "Cancel": "ரத்து செய்",
+    "SuccessTitle": "கோரிக்கை அனுப்பப்பட்டது",
+    "SuccessMessage": "இன்றைய சேகரிப்பு பணியை முடிப்பதற்கான உங்கள் கோரிக்கை அனுப்பப்பட்டது."
   }
 }

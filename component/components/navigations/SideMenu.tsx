@@ -584,8 +584,8 @@ const SideMenu: React.FC<SideMenuProps> = ({ navigation }) => {
               >
                 <Ionicons name="finger-print" size={20} color="#374151" />
               </View>
-              <Text className="text-lg font-normal text-black">
-                {t("Biometric.UseBiometrics", "Use Biometrics")}
+              <Text className="text-lg font-normal text-black flex-1">
+                {t("SideMenu.UseBiometrics", "Use Biometrics")}
               </Text>
             </View>
             <Switch

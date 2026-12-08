@@ -128,7 +128,7 @@ const NotificationAccess: React.FC<NotificationAccessProps> = ({
             "Notification access is required to receive OTP and operational alerts. Please enable it in settings.",
           [
             {
-              text: t("NotificationAccess.NotNow") || "Not Now",
+              text: t("NotificationAccess.Cancel") || "Cancel",
               style: "cancel",
               onPress: handleNotNowPress,
             },
@@ -148,7 +148,7 @@ const NotificationAccess: React.FC<NotificationAccessProps> = ({
         ) || "Unable to request notification permission. Please try again.",
         [
           {
-            text: t("NotificationAccess.NotNow") || "Not Now",
+            text: t("NotificationAccess.Cancel") || "Cancel",
             onPress: handleNotNowPress,
           },
           { text: t("Main.OK") || "OK" },
@@ -251,7 +251,7 @@ const NotificationAccess: React.FC<NotificationAccessProps> = ({
               onPress={requestNotificationPermission}
               activeOpacity={0.8}
               disabled={isLoading}
-              className="w-full mb-3"
+              className="w-full"
               style={{ borderRadius: 999, overflow: "hidden" }}
             >
               <LinearGradient
@@ -264,6 +264,7 @@ const NotificationAccess: React.FC<NotificationAccessProps> = ({
                   alignItems: "center",
                   justifyContent: "center",
                   width: "100%",
+                  paddingHorizontal: 16,
                 }}
               >
                 <View className="flex-row items-center justify-center">
@@ -273,24 +274,17 @@ const NotificationAccess: React.FC<NotificationAccessProps> = ({
                     color="#FFFFFF"
                     style={{ marginRight: 8 }}
                   />
-                  <Text className="text-white font-extrabold text-base tracking-wide">
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    className="text-white font-extrabold text-base tracking-wide"
+                  >
                     {isLoading
                       ? t("NotificationAccess.Requesting...") || "Requesting..."
-                      : t("NotificationAccess.AgreeAndContinue") ||
-                        "Agree & Continue"}
+                      : t("NotificationAccess.Continue") || "Continue"}
                   </Text>
                 </View>
               </LinearGradient>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={handleNotNowPress}
-              activeOpacity={0.7}
-              className="py-3 px-6 items-center justify-center"
-            >
-              <Text className="text-gray-400 font-semibold text-sm">
-                {t("NotificationAccess.NotNow") || "Not Now"}
-              </Text>
             </TouchableOpacity>
           </View>
         </View>
